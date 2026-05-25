@@ -1,0 +1,1013 @@
+{
+  "info": {
+    "name": "FinalYearProject API",
+    "schema": "https://schema.getpostman.com/json/collection/v2.1.0/collection.json"
+  },
+  "variable": [
+    {
+      "key": "base_url",
+      "value": "http://127.0.0.1:8000"
+    },
+    {
+      "key": "buyer_token",
+      "value": ""
+    },
+    {
+      "key": "provider_token",
+      "value": ""
+    },
+    {
+      "key": "admin_token",
+      "value": ""
+    }
+  ],
+  "item": [
+    {
+      "name": "Buyer Auth",
+      "item": [
+        {
+          "name": "Register",
+          "request": {
+            "method": "POST",
+            "header": [
+              { "key": "Accept", "value": "application/json" },
+              { "key": "Content-Type", "value": "application/json" }
+            ],
+            "url": { "raw": "{{base_url}}/api/v1/auth/buyer/register", "host": ["{{base_url}}"], "path": ["api", "v1", "auth", "buyer", "register"] },
+            "body": {
+              "mode": "raw",
+              "raw": "{\n  \"username\": \"john_doe\",\n  \"full_name\": \"John Doe\",\n  \"email\": \"john@example.com\",\n  \"phone\": \"03123456789\",\n  \"password\": \"password123\",\n  \"country\": \"Nigeria\",\n  \"state\": \"Lagos State\",\n  \"referral_code\": \"REF123\"\n}"
+            }
+          }
+        },
+        {
+          "name": "Login",
+          "request": {
+            "method": "POST",
+            "header": [
+              { "key": "Accept", "value": "application/json" },
+              { "key": "Content-Type", "value": "application/json" }
+            ],
+            "url": { "raw": "{{base_url}}/api/v1/auth/buyer/login", "host": ["{{base_url}}"], "path": ["api", "v1", "auth", "buyer", "login"] },
+            "body": {
+              "mode": "raw",
+              "raw": "{\n  \"email\": \"john@example.com\",\n  \"password\": \"password123\"\n}"
+            }
+          }
+        },
+        {
+          "name": "Me",
+          "request": {
+            "method": "GET",
+            "header": [
+              { "key": "Accept", "value": "application/json" },
+              { "key": "Authorization", "value": "Bearer {{buyer_token}}" }
+            ],
+            "url": { "raw": "{{base_url}}/api/v1/auth/buyer/me", "host": ["{{base_url}}"], "path": ["api", "v1", "auth", "buyer", "me"] }
+          }
+        },
+        {
+          "name": "Logout",
+          "request": {
+            "method": "POST",
+            "header": [
+              { "key": "Accept", "value": "application/json" },
+              { "key": "Authorization", "value": "Bearer {{buyer_token}}" }
+            ],
+            "url": { "raw": "{{base_url}}/api/v1/auth/buyer/logout", "host": ["{{base_url}}"], "path": ["api", "v1", "auth", "buyer", "logout"] }
+          }
+        }
+      ]
+    },
+    {
+      "name": "Notifications",
+      "item": [
+        {
+          "name": "List Notifications",
+          "request": {
+            "method": "GET",
+            "header": [
+              { "key": "Accept", "value": "application/json" },
+              { "key": "Authorization", "value": "Bearer {{buyer_token}}" }
+            ],
+            "url": {
+              "raw": "{{base_url}}/api/v1/notifications",
+              "host": ["{{base_url}}"],
+              "path": ["api", "v1", "notifications"]
+            }
+          }
+        },
+        {
+          "name": "Mark Notification As Read",
+          "request": {
+            "method": "POST",
+            "header": [
+              { "key": "Accept", "value": "application/json" },
+              { "key": "Authorization", "value": "Bearer {{buyer_token}}" }
+            ],
+            "url": {
+              "raw": "{{base_url}}/api/v1/notifications/mark-as-read/1",
+              "host": ["{{base_url}}"],
+              "path": ["api", "v1", "notifications", "mark-as-read", "1"]
+            }
+          }
+        }
+      ]
+    },
+    {
+      "name": "Password",
+      "item": [
+        {
+          "name": "Forget Password",
+          "request": {
+            "method": "POST",
+            "header": [
+              { "key": "Accept", "value": "application/json" },
+              { "key": "Content-Type", "value": "application/json" }
+            ],
+            "url": {
+              "raw": "{{base_url}}/api/v1/auth/forget-password",
+              "host": ["{{base_url}}"],
+              "path": ["api", "v1", "auth", "forget-password"]
+            },
+            "body": {
+              "mode": "raw",
+              "raw": "{\n  \"email\": \"john@example.com\"\n}"
+            }
+          }
+        },
+        {
+          "name": "Verify OTP",
+          "request": {
+            "method": "POST",
+            "header": [
+              { "key": "Accept", "value": "application/json" },
+              { "key": "Content-Type", "value": "application/json" }
+            ],
+            "url": {
+              "raw": "{{base_url}}/api/v1/auth/verify-otp",
+              "host": ["{{base_url}}"],
+              "path": ["api", "v1", "auth", "verify-otp"]
+            },
+            "body": {
+              "mode": "raw",
+              "raw": "{\n  \"email\": \"john@example.com\",\n  \"otp\": \"123456\"\n}"
+            }
+          }
+        },
+        {
+          "name": "Reset Password",
+          "request": {
+            "method": "POST",
+            "header": [
+              { "key": "Accept", "value": "application/json" },
+              { "key": "Content-Type", "value": "application/json" }
+            ],
+            "url": {
+              "raw": "{{base_url}}/api/v1/auth/reset-password",
+              "host": ["{{base_url}}"],
+              "path": ["api", "v1", "auth", "reset-password"]
+            },
+            "body": {
+              "mode": "raw",
+              "raw": "{\n  \"email\": \"john@example.com\",\n  \"code\": \"123456\",\n  \"password\": \"newpassword123\",\n  \"password_confirmation\": \"newpassword123\"\n}"
+            }
+          }
+        },
+        {
+          "name": "Buyer - Change Password",
+          "request": {
+            "method": "POST",
+            "header": [
+              { "key": "Accept", "value": "application/json" },
+              { "key": "Content-Type", "value": "application/json" },
+              { "key": "Authorization", "value": "Bearer {{buyer_token}}" }
+            ],
+            "url": {
+              "raw": "{{base_url}}/api/v1/auth/buyer/change-password",
+              "host": ["{{base_url}}"],
+              "path": ["api", "v1", "auth", "buyer", "change-password"]
+            },
+            "body": {
+              "mode": "raw",
+              "raw": "{\n  \"current_password\": \"password123\",\n  \"password\": \"newpassword123\",\n  \"password_confirmation\": \"newpassword123\"\n}"
+            }
+          }
+        },
+        {
+          "name": "Provider - Change Password",
+          "request": {
+            "method": "POST",
+            "header": [
+              { "key": "Accept", "value": "application/json" },
+              { "key": "Content-Type", "value": "application/json" },
+              { "key": "Authorization", "value": "Bearer {{provider_token}}" }
+            ],
+            "url": {
+              "raw": "{{base_url}}/api/v1/auth/provider/change-password",
+              "host": ["{{base_url}}"],
+              "path": ["api", "v1", "auth", "provider", "change-password"]
+            },
+            "body": {
+              "mode": "raw",
+              "raw": "{\n  \"current_password\": \"password123\",\n  \"password\": \"newpassword123\",\n  \"password_confirmation\": \"newpassword123\"\n}"
+            }
+          }
+        }
+      ]
+    },
+    {
+      "name": "Provider - Wallet",
+      "item": [
+        {
+          "name": "Wallet",
+          "request": {
+            "method": "GET",
+            "header": [
+              { "key": "Accept", "value": "application/json" },
+              { "key": "Authorization", "value": "Bearer {{provider_token}}" }
+            ],
+            "url": {
+              "raw": "{{base_url}}/api/v1/provider/wallet",
+              "host": ["{{base_url}}"],
+              "path": ["api", "v1", "provider", "wallet"]
+            }
+          }
+        },
+        {
+          "name": "List Withdrawals",
+          "request": {
+            "method": "GET",
+            "header": [
+              { "key": "Accept", "value": "application/json" },
+              { "key": "Authorization", "value": "Bearer {{provider_token}}" }
+            ],
+            "url": {
+              "raw": "{{base_url}}/api/v1/provider/withdrawals",
+              "host": ["{{base_url}}"],
+              "path": ["api", "v1", "provider", "withdrawals"]
+            }
+          }
+        },
+        {
+          "name": "Create Withdrawal Request",
+          "request": {
+            "method": "POST",
+            "header": [
+              { "key": "Accept", "value": "application/json" },
+              { "key": "Content-Type", "value": "application/json" },
+              { "key": "Authorization", "value": "Bearer {{provider_token}}" }
+            ],
+            "url": {
+              "raw": "{{base_url}}/api/v1/provider/withdrawals",
+              "host": ["{{base_url}}"],
+              "path": ["api", "v1", "provider", "withdrawals"]
+            },
+            "body": {
+              "mode": "raw",
+              "raw": "{\n  \"amount\": 5000,\n  \"bank_name\": \"My Bank\",\n  \"bank_code\": \"001\",\n  \"account_number\": \"1234567890\",\n  \"account_name\": \"Ali\"\n}"
+            }
+          }
+        }
+      ]
+    },
+    {
+      "name": "Provider Auth",
+      "item": [
+        {
+          "name": "Register",
+          "request": {
+            "method": "POST",
+            "header": [
+              { "key": "Accept", "value": "application/json" },
+              { "key": "Content-Type", "value": "application/json" }
+            ],
+            "url": { "raw": "{{base_url}}/api/v1/auth/provider/register", "host": ["{{base_url}}"], "path": ["api", "v1", "auth", "provider", "register"] },
+            "body": {
+              "mode": "raw",
+              "raw": "{\n  \"full_name\": \"Ali Store Owner\",\n  \"store_name\": \"Ali Store\",\n  \"store_email\": \"store@example.com\",\n  \"store_phone\": \"03123456789\",\n  \"store_location\": \"Lagos State\",\n  \"password\": \"password123\",\n  \"referral_code\": \"REF999\",\n  \"categories\": [\"home\", \"beauty\"],\n  \"social_links\": {\n    \"whatsapp\": \"https://wa.me/123\",\n    \"instagram\": \"https://instagram.com/x\"\n  }\n}"
+            }
+          }
+        },
+        {
+          "name": "Login",
+          "request": {
+            "method": "POST",
+            "header": [
+              { "key": "Accept", "value": "application/json" },
+              { "key": "Content-Type", "value": "application/json" }
+            ],
+            "url": { "raw": "{{base_url}}/api/v1/auth/provider/login", "host": ["{{base_url}}"], "path": ["api", "v1", "auth", "provider", "login"] },
+            "body": {
+              "mode": "raw",
+              "raw": "{\n  \"email\": \"store@example.com\",\n  \"password\": \"password123\"\n}"
+            }
+          }
+        },
+        {
+          "name": "Me",
+          "request": {
+            "method": "GET",
+            "header": [
+              { "key": "Accept", "value": "application/json" },
+              { "key": "Authorization", "value": "Bearer {{provider_token}}" }
+            ],
+            "url": { "raw": "{{base_url}}/api/v1/auth/provider/me", "host": ["{{base_url}}"], "path": ["api", "v1", "auth", "provider", "me"] }
+          }
+        },
+        {
+          "name": "Logout",
+          "request": {
+            "method": "POST",
+            "header": [
+              { "key": "Accept", "value": "application/json" },
+              { "key": "Authorization", "value": "Bearer {{provider_token}}" }
+            ],
+            "url": { "raw": "{{base_url}}/api/v1/auth/provider/logout", "host": ["{{base_url}}"], "path": ["api", "v1", "auth", "provider", "logout"] }
+          }
+        }
+      ]
+    },
+    {
+      "name": "Public - Services",
+      "item": [
+        {
+          "name": "Service Categories",
+          "request": {
+            "method": "GET",
+            "header": [{ "key": "Accept", "value": "application/json" }],
+            "url": {
+              "raw": "{{base_url}}/api/v1/public/service-categories",
+              "host": ["{{base_url}}"],
+              "path": ["api", "v1", "public", "service-categories"]
+            }
+          }
+        },
+        {
+          "name": "Service Categories (with counts)",
+          "request": {
+            "method": "GET",
+            "header": [{ "key": "Accept", "value": "application/json" }],
+            "url": {
+              "raw": "{{base_url}}/api/v1/public/service-categories-with-counts",
+              "host": ["{{base_url}}"],
+              "path": ["api", "v1", "public", "service-categories-with-counts"]
+            }
+          }
+        },
+        {
+          "name": "Services by category",
+          "request": {
+            "method": "GET",
+            "header": [{ "key": "Accept", "value": "application/json" }],
+            "url": {
+              "raw": "{{base_url}}/api/v1/public/services?category_id=1",
+              "host": ["{{base_url}}"],
+              "path": ["api", "v1", "public", "services"],
+              "query": [{ "key": "category_id", "value": "1" }]
+            }
+          }
+        },
+        {
+          "name": "Service Details",
+          "request": {
+            "method": "GET",
+            "header": [{ "key": "Accept", "value": "application/json" }],
+            "url": {
+              "raw": "{{base_url}}/api/v1/public/services/1",
+              "host": ["{{base_url}}"],
+              "path": ["api", "v1", "public", "services", "1"]
+            }
+          }
+        }
+      ]
+    },
+    {
+      "name": "Provider - Services",
+      "item": [
+        {
+          "name": "List My Services",
+          "request": {
+            "method": "GET",
+            "header": [
+              { "key": "Accept", "value": "application/json" },
+              { "key": "Authorization", "value": "Bearer {{provider_token}}" }
+            ],
+            "url": {
+              "raw": "{{base_url}}/api/v1/provider/services",
+              "host": ["{{base_url}}"],
+              "path": ["api", "v1", "provider", "services"]
+            }
+          }
+        },
+        {
+          "name": "Create Service (multipart)",
+          "request": {
+            "method": "POST",
+            "header": [
+              { "key": "Accept", "value": "application/json" },
+              { "key": "Authorization", "value": "Bearer {{provider_token}}" }
+            ],
+            "body": {
+              "mode": "formdata",
+              "formdata": [
+                { "key": "name", "value": "AC Repair", "type": "text" },
+                { "key": "category_id", "value": "1", "type": "text" },
+                { "key": "short_description", "value": "Short desc", "type": "text" },
+                { "key": "full_description", "value": "Full description", "type": "text" },
+                { "key": "price_from", "value": "5000", "type": "text" },
+                { "key": "discount_price", "value": "4500", "type": "text" },
+                { "key": "sub_services[0][name]", "value": "Basic", "type": "text" },
+                { "key": "sub_services[0][price_from]", "value": "5000", "type": "text" },
+                { "key": "sub_services[1][name]", "value": "Premium", "type": "text" },
+                { "key": "sub_services[1][price_from]", "value": "12000", "type": "text" }
+              ]
+            },
+            "url": {
+              "raw": "{{base_url}}/api/v1/provider/services",
+              "host": ["{{base_url}}"],
+              "path": ["api", "v1", "provider", "services"]
+            }
+          }
+        },
+        {
+          "name": "Show My Service",
+          "request": {
+            "method": "GET",
+            "header": [
+              { "key": "Accept", "value": "application/json" },
+              { "key": "Authorization", "value": "Bearer {{provider_token}}" }
+            ],
+            "url": {
+              "raw": "{{base_url}}/api/v1/provider/services/1",
+              "host": ["{{base_url}}"],
+              "path": ["api", "v1", "provider", "services", "1"]
+            }
+          }
+        },
+        {
+          "name": "Update My Service (multipart)",
+          "request": {
+            "method": "POST",
+            "header": [
+              { "key": "Accept", "value": "application/json" },
+              { "key": "Authorization", "value": "Bearer {{provider_token}}" }
+            ],
+            "body": {
+              "mode": "formdata",
+              "formdata": [
+                { "key": "name", "value": "AC Repair Updated", "type": "text" },
+                { "key": "price_from", "value": "6000", "type": "text" }
+              ]
+            },
+            "url": {
+              "raw": "{{base_url}}/api/v1/provider/services/1",
+              "host": ["{{base_url}}"],
+              "path": ["api", "v1", "provider", "services", "1"]
+            }
+          }
+        },
+        {
+          "name": "Delete My Service",
+          "request": {
+            "method": "DELETE",
+            "header": [
+              { "key": "Accept", "value": "application/json" },
+              { "key": "Authorization", "value": "Bearer {{provider_token}}" }
+            ],
+            "url": {
+              "raw": "{{base_url}}/api/v1/provider/services/1",
+              "host": ["{{base_url}}"],
+              "path": ["api", "v1", "provider", "services", "1"]
+            }
+          }
+        }
+      ]
+    },
+    {
+      "name": "Chat",
+      "item": [
+        {
+          "name": "List Conversations",
+          "request": {
+            "method": "GET",
+            "header": [
+              { "key": "Accept", "value": "application/json" },
+              { "key": "Authorization", "value": "Bearer {{buyer_token}}" }
+            ],
+            "url": {
+              "raw": "{{base_url}}/api/v1/chat/conversations",
+              "host": ["{{base_url}}"],
+              "path": ["api", "v1", "chat", "conversations"]
+            }
+          }
+        },
+        {
+          "name": "Open Conversation (Buyer -> Provider)",
+          "request": {
+            "method": "POST",
+            "header": [
+              { "key": "Accept", "value": "application/json" },
+              { "key": "Content-Type", "value": "application/json" },
+              { "key": "Authorization", "value": "Bearer {{buyer_token}}" }
+            ],
+            "url": {
+              "raw": "{{base_url}}/api/v1/chat/conversations/open",
+              "host": ["{{base_url}}"],
+              "path": ["api", "v1", "chat", "conversations", "open"]
+            },
+            "body": {
+              "mode": "raw",
+              "raw": "{\n  \"provider_user_id\": 2\n}"
+            }
+          }
+        },
+        {
+          "name": "List Messages",
+          "request": {
+            "method": "GET",
+            "header": [
+              { "key": "Accept", "value": "application/json" },
+              { "key": "Authorization", "value": "Bearer {{buyer_token}}" }
+            ],
+            "url": {
+              "raw": "{{base_url}}/api/v1/chat/conversations/1/messages",
+              "host": ["{{base_url}}"],
+              "path": ["api", "v1", "chat", "conversations", "1", "messages"]
+            }
+          }
+        },
+        {
+          "name": "Send Message (Text)",
+          "request": {
+            "method": "POST",
+            "header": [
+              { "key": "Accept", "value": "application/json" },
+              { "key": "Content-Type", "value": "application/json" },
+              { "key": "Authorization", "value": "Bearer {{buyer_token}}" }
+            ],
+            "url": {
+              "raw": "{{base_url}}/api/v1/chat/conversations/1/messages",
+              "host": ["{{base_url}}"],
+              "path": ["api", "v1", "chat", "conversations", "1", "messages"]
+            },
+            "body": {
+              "mode": "raw",
+              "raw": "{\n  \"body\": \"Hello, I need help\"\n}"
+            }
+          }
+        },
+        {
+          "name": "Send Message (Image multipart)",
+          "request": {
+            "method": "POST",
+            "header": [
+              { "key": "Accept", "value": "application/json" },
+              { "key": "Authorization", "value": "Bearer {{buyer_token}}" }
+            ],
+            "url": {
+              "raw": "{{base_url}}/api/v1/chat/conversations/1/messages",
+              "host": ["{{base_url}}"],
+              "path": ["api", "v1", "chat", "conversations", "1", "messages"]
+            },
+            "body": {
+              "mode": "formdata",
+              "formdata": [
+                { "key": "body", "value": "(optional caption)", "type": "text" },
+                { "key": "image", "type": "file", "src": "" }
+              ]
+            }
+          }
+        }
+      ]
+    },
+    {
+      "name": "Profile",
+      "item": [
+        {
+          "name": "Me (Buyer/Provider)",
+          "request": {
+            "method": "GET",
+            "header": [
+              { "key": "Accept", "value": "application/json" },
+              { "key": "Authorization", "value": "Bearer {{buyer_token}}" }
+            ],
+            "url": {
+              "raw": "{{base_url}}/api/v1/profile/me",
+              "host": ["{{base_url}}"],
+              "path": ["api", "v1", "profile", "me"]
+            }
+          }
+        },
+        {
+          "name": "Update Buyer Profile (multipart)",
+          "request": {
+            "method": "POST",
+            "header": [
+              { "key": "Accept", "value": "application/json" },
+              { "key": "Authorization", "value": "Bearer {{buyer_token}}" }
+            ],
+            "url": {
+              "raw": "{{base_url}}/api/v1/profile",
+              "host": ["{{base_url}}"],
+              "path": ["api", "v1", "profile"]
+            },
+            "body": {
+              "mode": "formdata",
+              "formdata": [
+                { "key": "full_name", "value": "Updated Buyer", "type": "text" },
+                { "key": "username", "value": "updated_username", "type": "text" },
+                { "key": "photo", "type": "file", "src": "" }
+              ]
+            }
+          }
+        },
+        {
+          "name": "Update Provider Profile (multipart)",
+          "request": {
+            "method": "POST",
+            "header": [
+              { "key": "Accept", "value": "application/json" },
+              { "key": "Authorization", "value": "Bearer {{provider_token}}" }
+            ],
+            "url": {
+              "raw": "{{base_url}}/api/v1/profile",
+              "host": ["{{base_url}}"],
+              "path": ["api", "v1", "profile"]
+            },
+            "body": {
+              "mode": "formdata",
+              "formdata": [
+                { "key": "full_name", "value": "Updated Provider", "type": "text" },
+                { "key": "store_name", "value": "Updated Store", "type": "text" },
+                { "key": "store_email", "value": "store@example.com", "type": "text" },
+                { "key": "store_phone", "value": "03123456789", "type": "text" },
+                { "key": "store_location", "value": "Lagos State", "type": "text" },
+                { "key": "avatar", "type": "file", "src": "" },
+                { "key": "banner", "type": "file", "src": "" }
+              ]
+            }
+          }
+        }
+      ]
+    },
+    {
+      "name": "Buyer - Favorites",
+      "item": [
+        {
+          "name": "List Favorite Services",
+          "request": {
+            "method": "GET",
+            "header": [
+              { "key": "Accept", "value": "application/json" },
+              { "key": "Authorization", "value": "Bearer {{buyer_token}}" }
+            ],
+            "url": {
+              "raw": "{{base_url}}/api/v1/buyer/favorites/services",
+              "host": ["{{base_url}}"],
+              "path": ["api", "v1", "buyer", "favorites", "services"]
+            }
+          }
+        },
+        {
+          "name": "Toggle Favorite Service",
+          "request": {
+            "method": "POST",
+            "header": [
+              { "key": "Accept", "value": "application/json" },
+              { "key": "Authorization", "value": "Bearer {{buyer_token}}" }
+            ],
+            "url": {
+              "raw": "{{base_url}}/api/v1/buyer/favorites/services/1/toggle",
+              "host": ["{{base_url}}"],
+              "path": ["api", "v1", "buyer", "favorites", "services", "1", "toggle"]
+            }
+          }
+        }
+      ]
+    },
+    {
+      "name": "Admin",
+      "item": [
+        {
+          "name": "Create First Admin",
+          "request": {
+            "method": "POST",
+            "header": [
+              { "key": "Accept", "value": "application/json" },
+              { "key": "Content-Type", "value": "application/json" }
+            ],
+            "url": { "raw": "{{base_url}}/api/v1/auth/admin/create", "host": ["{{base_url}}"], "path": ["api", "v1", "auth", "admin", "create"] },
+            "body": {
+              "mode": "raw",
+              "raw": "{\n  \"name\": \"Admin\",\n  \"email\": \"admin@example.com\",\n  \"password\": \"password12345\"\n}"
+            }
+          }
+        },
+        {
+          "name": "Admin Login",
+          "request": {
+            "method": "POST",
+            "header": [
+              { "key": "Accept", "value": "application/json" },
+              { "key": "Content-Type", "value": "application/json" }
+            ],
+            "url": { "raw": "{{base_url}}/api/v1/auth/admin/login", "host": ["{{base_url}}"], "path": ["api", "v1", "auth", "admin", "login"] },
+            "body": {
+              "mode": "raw",
+              "raw": "{\n  \"email\": \"admin@example.com\",\n  \"password\": \"password12345\"\n}"
+            }
+          }
+        },
+        {
+          "name": "Admin Me",
+          "request": {
+            "method": "GET",
+            "header": [
+              { "key": "Accept", "value": "application/json" },
+              { "key": "Authorization", "value": "Bearer {{admin_token}}" }
+            ],
+            "url": { "raw": "{{base_url}}/api/v1/auth/admin/me", "host": ["{{base_url}}"], "path": ["api", "v1", "auth", "admin", "me"] }
+          }
+        },
+        {
+          "name": "Admin Logout",
+          "request": {
+            "method": "POST",
+            "header": [
+              { "key": "Accept", "value": "application/json" },
+              { "key": "Authorization", "value": "Bearer {{admin_token}}" }
+            ],
+            "url": { "raw": "{{base_url}}/api/v1/auth/admin/logout", "host": ["{{base_url}}"], "path": ["api", "v1", "auth", "admin", "logout"] }
+          }
+        },
+        {
+          "name": "Admin - List Users",
+          "request": {
+            "method": "GET",
+            "header": [
+              { "key": "Accept", "value": "application/json" },
+              { "key": "Authorization", "value": "Bearer {{admin_token}}" }
+            ],
+            "url": {
+              "raw": "{{base_url}}/api/v1/admin/users?role=buyer",
+              "host": ["{{base_url}}"],
+              "path": ["api", "v1", "admin", "users"],
+              "query": [{ "key": "role", "value": "buyer" }]
+            }
+          }
+        },
+        {
+          "name": "Admin - Service Categories (Index)",
+          "request": {
+            "method": "GET",
+            "header": [
+              { "key": "Accept", "value": "application/json" },
+              { "key": "Authorization", "value": "Bearer {{admin_token}}" }
+            ],
+            "url": {
+              "raw": "{{base_url}}/api/v1/admin/service-categories",
+              "host": ["{{base_url}}"],
+              "path": ["api", "v1", "admin", "service-categories"]
+            }
+          }
+        },
+        {
+          "name": "Admin - Service Categories (Store)",
+          "request": {
+            "method": "POST",
+            "header": [
+              { "key": "Accept", "value": "application/json" },
+              { "key": "Content-Type", "value": "application/json" },
+              { "key": "Authorization", "value": "Bearer {{admin_token}}" }
+            ],
+            "url": {
+              "raw": "{{base_url}}/api/v1/admin/service-categories",
+              "host": ["{{base_url}}"],
+              "path": ["api", "v1", "admin", "service-categories"]
+            },
+            "body": {
+              "mode": "raw",
+              "raw": "{\n  \"name\": \"Home Services\",\n  \"description\": \"Services for the home\"\n}"
+            }
+          }
+        },
+        {
+          "name": "Admin - Service Categories (Show)",
+          "request": {
+            "method": "GET",
+            "header": [
+              { "key": "Accept", "value": "application/json" },
+              { "key": "Authorization", "value": "Bearer {{admin_token}}" }
+            ],
+            "url": {
+              "raw": "{{base_url}}/api/v1/admin/service-categories/1",
+              "host": ["{{base_url}}"],
+              "path": ["api", "v1", "admin", "service-categories", "1"]
+            }
+          }
+        },
+        {
+          "name": "Admin - Service Categories (Update)",
+          "request": {
+            "method": "PUT",
+            "header": [
+              { "key": "Accept", "value": "application/json" },
+              { "key": "Content-Type", "value": "application/json" },
+              { "key": "Authorization", "value": "Bearer {{admin_token}}" }
+            ],
+            "url": {
+              "raw": "{{base_url}}/api/v1/admin/service-categories/1",
+              "host": ["{{base_url}}"],
+              "path": ["api", "v1", "admin", "service-categories", "1"]
+            },
+            "body": {
+              "mode": "raw",
+              "raw": "{\n  \"name\": \"Home Services Updated\",\n  \"description\": \"Updated description\"\n}"
+            }
+          }
+        },
+        {
+          "name": "Admin - Service Categories (Delete)",
+          "request": {
+            "method": "DELETE",
+            "header": [
+              { "key": "Accept", "value": "application/json" },
+              { "key": "Authorization", "value": "Bearer {{admin_token}}" }
+            ],
+            "url": {
+              "raw": "{{base_url}}/api/v1/admin/service-categories/1",
+              "host": ["{{base_url}}"],
+              "path": ["api", "v1", "admin", "service-categories", "1"]
+            }
+          }
+        },
+        {
+          "name": "Admin - FAQs (Index)",
+          "request": {
+            "method": "GET",
+            "header": [
+              { "key": "Accept", "value": "application/json" },
+              { "key": "Authorization", "value": "Bearer {{admin_token}}" }
+            ],
+            "url": {
+              "raw": "{{base_url}}/api/v1/admin/faqs?audience=all&per_page=10",
+              "host": ["{{base_url}}"],
+              "path": ["api", "v1", "admin", "faqs"],
+              "query": [
+                { "key": "audience", "value": "all" },
+                { "key": "per_page", "value": "10" }
+              ]
+            }
+          }
+        },
+        {
+          "name": "Admin - FAQs (Store)",
+          "request": {
+            "method": "POST",
+            "header": [
+              { "key": "Accept", "value": "application/json" },
+              { "key": "Content-Type", "value": "application/json" },
+              { "key": "Authorization", "value": "Bearer {{admin_token}}" }
+            ],
+            "url": {
+              "raw": "{{base_url}}/api/v1/admin/faqs",
+              "host": ["{{base_url}}"],
+              "path": ["api", "v1", "admin", "faqs"]
+            },
+            "body": {
+              "mode": "raw",
+              "raw": "{\n  \"question\": \"What is your return policy?\",\n  \"answer\": \"We offer a 30-day return policy for most items.\",\n  \"audience\": \"all\",\n  \"is_active\": true,\n  \"sort_order\": 1\n}"
+            }
+          }
+        },
+        {
+          "name": "Admin - FAQs (Show)",
+          "request": {
+            "method": "GET",
+            "header": [
+              { "key": "Accept", "value": "application/json" },
+              { "key": "Authorization", "value": "Bearer {{admin_token}}" }
+            ],
+            "url": {
+              "raw": "{{base_url}}/api/v1/admin/faqs/1",
+              "host": ["{{base_url}}"],
+              "path": ["api", "v1", "admin", "faqs", "1"]
+            }
+          }
+        },
+        {
+          "name": "Admin - FAQs (Update)",
+          "request": {
+            "method": "PUT",
+            "header": [
+              { "key": "Accept", "value": "application/json" },
+              { "key": "Content-Type", "value": "application/json" },
+              { "key": "Authorization", "value": "Bearer {{admin_token}}" }
+            ],
+            "url": {
+              "raw": "{{base_url}}/api/v1/admin/faqs/1",
+              "host": ["{{base_url}}"],
+              "path": ["api", "v1", "admin", "faqs", "1"]
+            },
+            "body": {
+              "mode": "raw",
+              "raw": "{\n  \"question\": \"Updated: What is your return policy?\",\n  \"answer\": \"Updated: We offer a 30-day return policy for most items.\",\n  \"audience\": \"buyer\",\n  \"is_active\": true,\n  \"sort_order\": 2\n}"
+            }
+          }
+        },
+        {
+          "name": "Admin - FAQs (Delete)",
+          "request": {
+            "method": "DELETE",
+            "header": [
+              { "key": "Accept", "value": "application/json" },
+              { "key": "Authorization", "value": "Bearer {{admin_token}}" }
+            ],
+            "url": {
+              "raw": "{{base_url}}/api/v1/admin/faqs/1",
+              "host": ["{{base_url}}"],
+              "path": ["api", "v1", "admin", "faqs", "1"]
+            }
+          }
+        },
+        {
+          "name": "Admin - Withdrawals (Index)",
+          "request": {
+            "method": "GET",
+            "header": [
+              { "key": "Accept", "value": "application/json" },
+              { "key": "Authorization", "value": "Bearer {{admin_token}}" }
+            ],
+            "url": {
+              "raw": "{{base_url}}/api/v1/admin/withdrawals?status=pending",
+              "host": ["{{base_url}}"],
+              "path": ["api", "v1", "admin", "withdrawals"],
+              "query": [{ "key": "status", "value": "pending" }]
+            }
+          }
+        },
+        {
+          "name": "Admin - Withdrawals (Approve)",
+          "request": {
+            "method": "POST",
+            "header": [
+              { "key": "Accept", "value": "application/json" },
+              { "key": "Content-Type", "value": "application/json" },
+              { "key": "Authorization", "value": "Bearer {{admin_token}}" }
+            ],
+            "url": {
+              "raw": "{{base_url}}/api/v1/admin/withdrawals/1/approve",
+              "host": ["{{base_url}}"],
+              "path": ["api", "v1", "admin", "withdrawals", "1", "approve"]
+            },
+            "body": {
+              "mode": "raw",
+              "raw": "{\n  \"fee\": 1000\n}"
+            }
+          }
+        },
+        {
+          "name": "Admin - Withdrawals (Reject)",
+          "request": {
+            "method": "POST",
+            "header": [
+              { "key": "Accept", "value": "application/json" },
+              { "key": "Content-Type", "value": "application/json" },
+              { "key": "Authorization", "value": "Bearer {{admin_token}}" }
+            ],
+            "url": {
+              "raw": "{{base_url}}/api/v1/admin/withdrawals/1/reject",
+              "host": ["{{base_url}}"],
+              "path": ["api", "v1", "admin", "withdrawals", "1", "reject"]
+            },
+            "body": {
+              "mode": "raw",
+              "raw": "{\n  \"reason\": \"Invalid account details\"\n}"
+            }
+          }
+        }
+      ]
+    },
+    {
+      "name": "FAQs (Authenticated)",
+      "item": [
+        {
+          "name": "Get FAQs for Authenticated User",
+          "request": {
+            "method": "GET",
+            "header": [
+              { "key": "Accept", "value": "application/json" },
+              { "key": "Authorization", "value": "Bearer {{buyer_token}}" }
+            ],
+            "url": {
+              "raw": "{{base_url}}/api/v1/faqs",
+              "host": ["{{base_url}}"],
+              "path": ["api", "v1", "faqs"]
+            }
+          }
+        }
+      ]
+    }
+  ]
+}
